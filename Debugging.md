@@ -84,4 +84,28 @@ Read 2 bytes @ address 0x00000438 (Data = 0x4919)
 ```
 
 ## GUI
-Launch the GUI version:
+Launch the GUI version of JLink GDB server with `JLinkGDBServerExe`, make selections, hit OK. It will connect to the target and then just sit there showing various connect status and session messages.
+
+GUI versions of `arm-none-eabi-gdb` are many.
+
+## VSCode
+* General info [here](https://code.visualstudio.com/docs/editor/debugging)
+* Segger has some info [here](https://wiki.segger.com/J-Link:Visual_Studio_Code)
+* Add [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+* Add [Cortex-Debug extension](https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug)
+* create file `.vscode/launch.json` [ref](https://code.visualstudio.com/docs/cpp/launch-json-reference)
+* add new entry for target
+```
+        {
+            "name": "heehaw",
+            "type": "cppdbg",
+            "request": "launch",
+            "miDebuggerPath": "/usr/bin/arm-none-eabi-gdb",
+            "MIMode": "gdb",
+            "miDebuggerServerAddress": "localhost:2331",
+            "logging": {"engineLogging": true},
+            "cwd": "${workspaceFolder}",
+            "externalConsole": false,
+            "program": "${workspaceFolder}/build/heehaw/seesaw-heehaw.elf",
+        }
+```
