@@ -109,3 +109,5 @@ GUI versions of `arm-none-eabi-gdb` are many.
             "program": "${workspaceFolder}/build/heehaw/seesaw-heehaw.elf",
         }
 ```
+* Have `JLinkGDBServerExe` running, either CLI or GUI version
+* Launch debug session in VSCode
