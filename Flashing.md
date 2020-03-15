@@ -12,3 +12,7 @@ Run whatever to generate a .bin file.
 ```
 loadbin firmware.bin
 ``` 
+* To load after a bootloader, give offset
+```
+loadbin firmware.bin, 0x2000
+```
