@@ -93,21 +93,22 @@ GUI versions of `arm-none-eabi-gdb` are many.
 * Segger has some info [here](https://wiki.segger.com/J-Link:Visual_Studio_Code)
 * Add [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
 * Add [Cortex-Debug extension](https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug)
-* create file `.vscode/launch.json` [ref](https://code.visualstudio.com/docs/cpp/launch-json-reference)
-* add new entry for target
+* A entry to `.vscode/launch.json` [ref](https://code.visualstudio.com/docs/cpp/launch-json-reference)
 ```
         {
             "name": "heehaw",
-            "type": "cppdbg",
-            "request": "launch",
-            "miDebuggerPath": "/usr/bin/arm-none-eabi-gdb",
-            "MIMode": "gdb",
-            "miDebuggerServerAddress": "localhost:2331",
-            "logging": {"engineLogging": true},
-            "cwd": "${workspaceFolder}",
-            "externalConsole": false,
-            "program": "${workspaceFolder}/build/heehaw/seesaw-heehaw.elf",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "jlink",
+            "executable": "${workspaceFolder}/build/heehaw/seesaw-heehaw.elf",
+            "device": "ATSAMD21G18",
+            "interface": "swd"
         }
 ```
-* Have `JLinkGDBServerExe` running, either CLI or GUI version
+* Set `"cortex-debug.JLinkGDBServerPath"` in `.vscode/settings.json` to GDB location:
+```
+{
+    "cortex-debug.JLinkGDBServerPath": "/opt/JLink_Linux_V640_x86_64/JLinkGDBServerCLExe"
+}
+```
 * Launch debug session in VSCode
