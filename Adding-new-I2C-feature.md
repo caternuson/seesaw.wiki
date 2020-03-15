@@ -1,7 +1,7 @@
 # Basic
 * Seesaw uses a 2 byte register scheme ([more info](https://learn.adafruit.com/adafruit-seesaw-atsamd09-breakout/reading-and-writing-data))
-  * First byte = base register address (ex, 0x0E = NeoPixel)
-  * Second byte = function register address (ex, 0x01 = NeoPixel output pin)
+  * First byte (`highByte`) = base register address (ex, 0x0E = NeoPixel)
+  * Second byte (`lowByte`) = function register address (ex, 0x01 = NeoPixel output pin)
 * List of base registers
   * `0x00` - status
   * `0x01` - GPIO
