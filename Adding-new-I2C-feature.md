@@ -21,13 +21,13 @@
 * Constants are defined in `RegisterMap.h`
 
 # Add new register
-* Add to enums in `hsm_id.h` for id and prio
-* Create `Foo.h` and `Foo.cpp` to define class
+* Add to enums in `hsm_id.h` for id and priority
 * Create new read/write event classes and add to `event.h`
+  * Derive from `Evt`
   * read = `FooReadRegReq(uint8_t requesterId, uint8_t reg, Fifo *dest)`
   * write = `FooWriteRegReq(uint8_t reg, int32_t value)`
 * Add to enums in `event.h` and `event.cpp`
-  * 
+  * ?? event ids in .h, event name in .cpp ??
 * Create new `#define`s in `RegisterMap.h`
   * base register value = `SEESAW_FOO_BASE`
   * function register value(s) = `SEESAW_FOO_SOMEFUNC`
@@ -40,3 +40,7 @@ case SEESAW_FOO_BASE:{
   break;
 }
 ```
+* Create `Foo.h` and `Foo.cpp` to define class
+  * Derive from `QActive`
+  * add new file to Makefile
+* Create instances in `main.cpp` and call `.Start()`
