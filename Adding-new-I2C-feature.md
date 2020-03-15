@@ -21,14 +21,22 @@
 * Constants are defined in `RegisterMap.h`
 
 # Add new register
-* Create new `#define` in `RegisterMap.h`
-* Plumb it up in `Delegate.cpp`
-* Basic action is to create and broadcast a new event (`Evt`)
+* Add to enums in `hsm_id.h` for id and prio
+* Create `Foo.h` and `Foo.cpp` to define class
+* Create new read/write event classes and add to `event.h`
+  * read = `FooReadRegReq(uint8_t requesterId, uint8_t reg, Fifo *dest)`
+  * write = `FooWriteRegReq(uint8_t reg, int32_t value)`
+* Add to enums in `event.h` and `event.cpp`
+  * 
+* Create new `#define`s in `RegisterMap.h`
+  * base register value = `SEESAW_FOO_BASE`
+  * function register value(s) = `SEESAW_FOO_SOMEFUNC`
+* Add to switch in `Delegate.cpp`, see `case DELEGATE_PROCESS_COMMAND:{` clause
+  * Basic action is to create and broadcast a new event (`Evt`)
 ```cpp
 case SEESAW_FOO_BASE:{
-  Evt *evt = new FooRegReq(req.getRequesterId(), lowByte, req.getFifo());
+  Evt *evt = new FooReadRegReq(req.getRequesterId(), lowByte, req.getFifo());
   QF::PUBLISH(evt, me);
   break;
 }
 ```
-* Create new class(es) derived from `Evt` and add to `event.h`
