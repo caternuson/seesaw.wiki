@@ -19,3 +19,16 @@
 * Routing is done in `Delegate.cpp` with nested switch statements
   * see `Delegate::Started()`
 * Constants are defined in `RegisterMap.h`
+
+# Add new register
+* Create new `#define` in `RegisterMap.h`
+* Plumb it up in `Delegate.cpp`
+* Basic action is to create and broadcast a new event (`Evt`)
+```cpp
+case SEESAW_FOO_BASE:{
+  Evt *evt = new FooRegReq(req.getRequesterId(), lowByte, req.getFifo());
+  QF::PUBLISH(evt, me);
+  break;
+}
+```
+* Create new class(es) derived from `Evt` and add to `event.h`
