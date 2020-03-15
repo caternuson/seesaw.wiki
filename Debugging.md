@@ -52,7 +52,7 @@ Connecting to target...Connected to target
 Waiting for GDB connection...
 ```
 
-Then run `gdb` and connect to target. Must specify the .elf file to be used:
+Then run `arm-none-eabi-gdb` and connect to target. Must specify the .elf file to be used:
 ```
 $ arm-none-eabi-gdb seesaw-heehaw.elf
 GNU gdb (GNU Tools for Arm Embedded Processors 7-2018-q3-update) 8.1.0.20180315-git
