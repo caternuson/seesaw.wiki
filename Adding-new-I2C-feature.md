@@ -1,0 +1,21 @@
+# Basic
+* Seesaw uses a 2 byte register scheme ([more info](https://learn.adafruit.com/adafruit-seesaw-atsamd09-breakout/reading-and-writing-data))
+  * First byte = base register address (ex, 0x0E = NeoPixel)
+  * Second byte = function register address (ex, 0x01 = NeoPixel output pin)
+* List of base registers
+  * `0x00` - status
+  * `0x01` - GPIO
+  * `0x02`-`0x07` - sercom
+  * `0x08` - timer
+  * `0x09` - ADC
+  * `0x0A` - DAC
+  * `0x0B` - interrupts
+  * `0x0C` - DAP
+  * `0x0D` - EEPROM
+  * `0x0E` - NeoPixel
+  * `0x0F` - touch
+  * `0x10` - keypad
+  * `0x11` - encoder
+* Routing is done in `Delegate.cpp` with nested switch statements
+  * see `Delegate::Started()`
+* Constants are defined in `RegisterMap.h`
