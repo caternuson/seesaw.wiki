@@ -21,6 +21,17 @@
 * Constants are defined in `RegisterMap.h`
 
 # Add new register
+* Summary of files modified:
+  * `Makefile`
+  * `include/RegisterMap.h`
+  * `include/event.h`
+  * `include/hsm_id.h`
+  * `source/Delegate.cpp`
+  * `source/System.cpp`
+  * `source/event.cpp`
+  * `source/main.cpp`
+  * `include/Foo.h`
+  * `source/Foo.cpp`
 * Add to enums in `hsm_id.h` for id and priority
 * Create new read/write event classes and add to `event.h`
   * Derive from `Evt`
