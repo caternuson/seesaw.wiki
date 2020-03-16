@@ -26,6 +26,8 @@
   * Derive from `Evt`
   * read = `FooReadRegReq(uint8_t requesterId, uint8_t reg, Fifo *dest)`
   * write = `FooWriteRegReq(uint8_t reg, int32_t value)`
+* Add call to start evt in `System.cpp`
+  * Look in `System::Starting()`
 * Add to enums in `event.h` and `event.cpp`
   * ?? event ids in .h, event name in .cpp ??
 * Create new `#define`s in `RegisterMap.h`
