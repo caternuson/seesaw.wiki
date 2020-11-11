@@ -1,4 +1,4 @@
-I2C to anything interace
+I2C to anything interface
 
 # General Information
 * [Adafruit seesaw Learn Guide](https://learn.adafruit.com/adafruit-seesaw-atsamd09-breakout)
