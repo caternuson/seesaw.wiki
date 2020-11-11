@@ -13,7 +13,9 @@
 * Create new `#define`s in `RegisterMap.h`
   * base register value = `SEESAW_FOO_BASE`
   * function register value(s) = `SEESAW_FOO_SOMEFUNC`
-* Add to enums in `hsm_id.h` for id and priority
+* Add to enums in `hsm_id.h`
+  * the first one is used as unique id, `AO_FOO`
+  * the second one is used for interrupt priority, `PRIO_FOO`
 * Create new read/write event classes and add to `event.h`
   * Derive from `Evt`
   * read = `FooReadRegReq(uint8_t requesterId, uint8_t reg, Fifo *dest)`
