@@ -10,6 +10,9 @@
   * `source/main.cpp`
   * `include/Foo.h`
   * `source/Foo.cpp`
+* Create new `#define`s in `RegisterMap.h`
+  * base register value = `SEESAW_FOO_BASE`
+  * function register value(s) = `SEESAW_FOO_SOMEFUNC`
 * Add to enums in `hsm_id.h` for id and priority
 * Create new read/write event classes and add to `event.h`
   * Derive from `Evt`
@@ -17,11 +20,15 @@
   * write = `FooWriteRegReq(uint8_t reg, int32_t value)`
 * Add call to start evt in `System.cpp`
   * Look in `System::Starting()`
-* Add to enums in `event.h` and `event.cpp`
-  * ?? event ids in .h, event name in .cpp ??
-* Create new `#define`s in `RegisterMap.h`
-  * base register value = `SEESAW_FOO_BASE`
-  * function register value(s) = `SEESAW_FOO_SOMEFUNC`
+* Add command entries to enum in `event.h`, ex:
+  * `FOO_START_REQ`
+  * `FOO_STOP_REQ`
+  * `FOO_READ_REG_REQ`
+  * `FOO_WRITE_REG_REQ`
+* Add event entries to `eventName` table in`event.cpp`, ex:
+  * `"FOO_READ_REG_REQ"`
+  * `"FOO_WRITE_REG_REQ"`
+
 * Add to switch in `Delegate.cpp`, see `case DELEGATE_PROCESS_COMMAND:{` clause
   * Basic action is to create and broadcast a new event (`Evt`)
 ```cpp
